@@ -62,7 +62,7 @@ module.exports = function destrabaPage({ escapeHtml: e, fullUrl, rootRelativeAss
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="d-topbar">
     <a class="d-brand" href="../" aria-label="Alex Soto: sitio principal"><img src="${asset("assets/alex-soto-pfp.png")}" width="36" height="36" alt=""><span>alexsotodigital</span></a>
-    <span class="d-collaborator">En colaboración con <a href="${e(c.collaborator.url)}"><img src="${asset(`assets/${c.collaborator.logo}`)}" width="124" height="36" alt="${e(c.collaborator.name)}"></a></span>
+    <span class="d-collaborator">En colaboración con <a href="${e(c.collaborator.url)}" target="_blank" rel="noopener noreferrer"><img src="${asset(`assets/${c.collaborator.logo}`)}" width="124" height="36" alt="${e(c.collaborator.name)}"></a></span>
     <a class="d-back" href="../about/">Conoce a Alex Soto <span aria-hidden="true">↗</span></a>
   </header>
   <main id="contenido" tabindex="-1">
@@ -123,7 +123,7 @@ module.exports = function destrabaPage({ escapeHtml: e, fullUrl, rootRelativeAss
       <p class="d-deadline">Postulaciones: ${e(c.application.period)}</p>
     </div></section>
   </main>
-  <footer class="d-footer d-wrap"><div><strong>${e(c.title)}</strong><p>${e(c.collaborationIntro)} <a href="${e(c.collaborator.url)}">${e(c.collaborator.name)}</a>.</p></div><a href="../about/">Conoce a Alex Soto <span aria-hidden="true">↗</span></a></footer>
+      <footer class="d-footer d-wrap"><div><strong>${e(c.title)}</strong><p>${e(c.collaborationIntro)} <a href="${e(c.collaborator.url)}" target="_blank" rel="noopener noreferrer">${e(c.collaborator.name)}</a>.</p></div><a href="../about/">Conoce a Alex Soto <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>`;
 };

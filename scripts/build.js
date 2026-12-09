@@ -129,7 +129,8 @@ function slugPath(route) {
 
 function linkTo(href, label, className = "") {
   if (href.startsWith("mailto:")) return emailContact(href, label, className);
-  return `<a${className ? ` class="${className}"` : ""} href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
+  const external = /^https?:\/\//i.test(href);
+  return `<a${className ? ` class="${className}"` : ""} href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(label)}</a>`;
 }
 
 function emailContact(href, label, className = "") {
@@ -843,7 +844,7 @@ function identityPage() {
     <section class="band">
       <h2>Official Links</h2>
       <div class="link-grid">
-        ${officialLinks.map((link) => `<a class="link-card" href="${escapeHtml(link.href)}"><span>${escapeHtml(link.label)}</span><strong>${escapeHtml(link.value)}</strong><small>${escapeHtml(link.purpose.join(", "))}</small></a>`).join("")}
+        ${officialLinks.map((link) => `<a class="link-card" href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(link.label)}</span><strong>${escapeHtml(link.value)}</strong><small>${escapeHtml(link.purpose.join(", "))}</small></a>`).join("")}
       </div>
     </section>
     <section class="band">
