@@ -607,6 +607,24 @@ function experienceCard(item) {
   });
 }
 
+function experienceOrganizationCard(records, groupId) {
+  const organization = records[0];
+  const organizationSlug = organization.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return `<article class="card experience-organization" id="${escapeHtml(`${groupId}-${organizationSlug}`)}">
+    <div class="card-head"><h3>${escapeHtml(organization.name)}</h3></div>
+    <div class="experience-entries">
+      ${records.map((item) => `<section class="experience-entry" id="${escapeHtml(item.id)}">
+        <h4>${escapeHtml(item.role)}</h4>
+        <p class="experience-meta">${escapeHtml([item.period, item.status, item.roleType].filter(Boolean).join(" / "))}</p>
+        <p>${escapeHtml(item.summary)}</p>
+        ${item.context ? `<p>${escapeHtml(item.context)}</p>` : ""}
+        ${item.capabilities ? `<h5>Organizational capabilities</h5>${list(item.capabilities, "tag-list")}<p>${escapeHtml(item.capabilityEvidence)}</p>` : ""}
+        ${item.link ? linkTo(item.link, item.linkLabel || "Reference link", "text-link") : ""}
+      </section>`).join("")}
+    </div>
+  </article>`;
+}
+
 function practicePages() {
   return require("./practice-pages")({ escapeHtml, linkTo, list, card, pageHeader, flowerDivider, articleLinks, articleMeta, writePage, evidenceList });
 }
@@ -683,7 +701,11 @@ function experiencePage() {
         <h2>${escapeHtml(group.title)}</h2>
         <p>${escapeHtml(group.summary)}</p>
         <div class="stack">
-          ${group.records.map(experienceCard).join("")}
+          ${Object.values(group.records.reduce((groups, record) => {
+            const key = record.name;
+            (groups[key] ||= []).push(record);
+            return groups;
+          }, {})).map((records) => experienceOrganizationCard(records, group.id)).join("")}
         </div>
       </section>
     `).join("")}`;

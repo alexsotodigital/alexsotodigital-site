@@ -589,6 +589,35 @@ dd code {
   margin-top: 0.8rem;
 }
 
+.experience-entries {
+  display: grid;
+  gap: 1rem;
+}
+
+.experience-entry {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.experience-entry:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.experience-entry h4 {
+  margin: 0;
+}
+
+.experience-entry h5 {
+  margin-bottom: 0.4rem;
+}
+
+.experience-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
 .email-contact {
   min-width: 0;
   max-width: 100%;
