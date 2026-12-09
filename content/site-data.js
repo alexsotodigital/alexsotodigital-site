@@ -437,7 +437,7 @@ const experience = [
     capabilities: ["Organization Design", "Governance design", "Coordination", "Institutional Learning"],
     capabilityEvidence: "Designing cooperative governance and contribution systems provides an ongoing laboratory for roles, authority, shared infrastructure and learning from coordination tensions.",
     evidenceFor: ["coordination-diagnostics", "institutional-learning", "ecosystem-strategy"],
-    link: "https://matriz.coop/",
+    link: "https://sites.google.com/view/matriz-comunidad/inicio",
   },
   {
     id: "ouitopia",
@@ -700,7 +700,7 @@ const projects = [
     problem: "Independent professionals often need shared infrastructure, collective accountability, and practical coordination systems without becoming a conventional firm.",
     approach: "Use the cooperative as a living context for testing contribution, reputation, shared resources, explicit governance, and learning from recurring coordination tensions.",
     lessons: ["Coordination systems need social legitimacy", "Governance must support real operating needs", "Projects are laboratories where practice evolves through reflection"],
-    link: "https://matriz.coop/",
+    link: "https://sites.google.com/view/matriz-comunidad/inicio",
     evidence: {
       methods: ["coordination-diagnostics", "facilitation-decision-frameworks", "institutional-learning"],
       services: ["coordination-systems", "facilitation-conflict-resolution"],
