@@ -11,7 +11,7 @@ module.exports = function practicePages(h) {
   const privacy = () => `<section class="band"><h2>Confidentiality</h2><p>${e(commercial.confidentiality.description)}</p></section>`;
   const research = () => {
     const article = articles.find((a) => a.id === "what-breaks-when-teams-try-to-coordinate");
-    return `<section class="band"><h2>Research behind the practice</h2><h3>${link(article.href, article.title)}</h3><p>${e(article.summary)}</p>${link("/writing/", "Explore the writing", "text-link")}${link("/experience/", "Experience across contexts", "text-link")}</section>`;
+    return `<section class="band"><h2>Research behind the practice</h2><h3>${link(article.href, article.title)}</h3><p>${e(article.summary)}</p><div class="link-stack">${link("/writing/", "Explore the writing", "text-link")}${link("/experience/", "Experience across contexts", "text-link")}</div></section>`;
   };
   const phaseList = () => `<ol class="phase-list">${phases.map((p) => `<li><strong>${e(p.title)}.</strong> ${e(p.description)}</li>`).join("")}</ol>`;
   const pricingTable = () => `<div class="pricing-list">${services.map((s) => `<article><h3>${link("/work-with-me/#" + s.id, s.title)}</h3><p><strong>${e(priceRange(s.id))}</strong> per scoped project. Reference estimate: ${e(referencePrice(s.id))}.</p></article>`).join("")}</div><p>${e(commercial.priceInterpretation)}</p><p>${e(commercial.expensesNote)}</p>`;
